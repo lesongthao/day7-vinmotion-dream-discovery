@@ -111,13 +111,6 @@
           "type": "agent",
           "label": "5. Kiểm toán lệch thương hiệu workspace",
           "config": {
-            "refs": [
-              {
-                "ref": "step:text-vm-opp-score",
-                "role": "Reference",
-                "caption": "Ma trận cơ hội đề xuất"
-              }
-            ],
             "prompt": "Đọc /resources/brand/guidelines.md và kiểm tra @[4A. Chấm điểm ma trận cơ hội B2B](step:text-vm-opp-score). Ghi rõ cảnh báo nếu workspace hiện tại không phải VinMotion để tránh lẫn bản sắc công ty con. Trả về SAFE hoặc HOLD kèm lý do."
           },
           "position": {

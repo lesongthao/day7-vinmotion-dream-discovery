@@ -65,7 +65,6 @@ def _stage_audit_and_handoff_nodes() -> list[dict[str, Any]]:
             ),
         }),
         _node("agent-vm-brand-audit", "agent", "5. Kiểm toán lệch thương hiệu workspace", 1320, 140, {
-            "refs": [_ref("text-vm-opp-score", "Ma trận cơ hội đề xuất")],
             "prompt": (
                 "Đọc /resources/brand/guidelines.md và kiểm tra @[4A. Chấm điểm ma trận cơ hội B2B](step:text-vm-opp-score). "
                 "Ghi rõ cảnh báo nếu workspace hiện tại không phải VinMotion để tránh lẫn bản sắc công ty con. "
