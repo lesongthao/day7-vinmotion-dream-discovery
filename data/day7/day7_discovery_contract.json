@@ -1,0 +1,41 @@
+{
+  "schema": "day7-vinmotion-discovery-contract/v1",
+  "day": 7,
+  "ui_style_code": "kit-03-heroui-v3-blue",
+  "customer_id": "D1-VINMOTION",
+  "customer_name": "VinMotion (Product Marketing)",
+  "upstream_source_mode": "LIVE_DAY1_TO_DAY6_CONTRACTS",
+  "hardware_lock": {
+    "motion2_dof": 29,
+    "motion2_weight_kg": 63,
+    "motion2_payload_rated_kg": 5,
+    "motion2_payload_peak_kg": 15,
+    "motion2_knee_torque_nm": 330,
+    "motion2_battery_swap_sec": 60,
+    "motion2_chip": "Qualcomm Dragonwing IQ9/IQ10",
+    "minimotion_height_cm": 130
+  },
+  "top3_opportunities": [
+    {
+      "id": "OPP-01",
+      "title": "Bộ chào hàng 5 ngành B2B có cổng tiền kiểm vật lý 0 credit",
+      "monthly_credits": 24000
+    },
+    {
+      "id": "OPP-02",
+      "title": "Bộ tài sản triển lãm quốc tế và giọng đọc đa ngôn ngữ sạch",
+      "monthly_credits": 38000
+    },
+    {
+      "id": "OPP-03",
+      "title": "Phòng duyệt chéo R&D, Pháp chế và Product Marketing trên Dream",
+      "monthly_credits": 50000
+    }
+  ],
+  "monthly_credit_target": {
+    "entry": 24000,
+    "scale_12m": 112000
+  },
+  "workflow_file": "assets/day7/vinmotion-day7-discovery-workflow.json",
+  "downstream_handoff_day8": "Bàn giao bảng thông số khóa cứng Motion 2/MiniMotion, Top 3 cơ hội mũi nhọn (24.000 đến 112.000 cr/tháng), 10 câu hỏi khám phá và cảnh báo lệch thương hiệu workspace sang Bộ tác chiến GTM và Phòng thử tiền kiểm vật lý Day 8."
+}

@@ -1,0 +1,217 @@
+"""Mô hình dữ liệu khám phá khách hàng D1 VinMotion (Day 7 - Product Marketing Robotics)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+HARDWARE_TRUTH_TABLE: list[dict[str, Any]] = [
+    {
+        "model": "Motion 2",
+        "segment": "Humanoid thương mại & trình diễn triển lãm",
+        "dof": "29 DoF",
+        "weight": "63 kg",
+        "height": "173 cm",
+        "payload_rated": "5 kg (liên tục)",
+        "payload_peak": "15 kg (đỉnh)",
+        "knee_torque": "330 Nm",
+        "battery_swap": "Thay pin nóng dưới 60 giây",
+        "compute": "Qualcomm Dragonwing IQ9 / IQ10",
+        "guardrail_note": "Không ghi vượt tải đỉnh 15 kg hoặc vận hành liên tục quá 3 giờ thiếu thay pin nóng.",
+    },
+    {
+        "model": "MiniMotion",
+        "segment": "Nghiên cứu học thuật, trường đại học & demo gọn",
+        "dof": "24 DoF",
+        "weight": "28 kg",
+        "height": "130 cm",
+        "payload_rated": "2 kg (liên tục)",
+        "payload_peak": "5 kg (đỉnh)",
+        "knee_torque": "120 Nm",
+        "battery_swap": "Pin rời thay nhanh tại phòng lab",
+        "compute": "Qualcomm Dragonwing IQ9",
+        "guardrail_note": "Giữ đúng chiều cao 130 cm; không dùng số liệu 29 DoF của Motion 2 cho MiniMotion.",
+    },
+]
+
+STAKEHOLDER_MAP: list[dict[str, Any]] = [
+    {
+        "id": "STK-PM",
+        "role": "Product Marketing (Chủ dự án)",
+        "priority": "Cao",
+        "veto_power": "Cao",
+        "goal": "Tăng tốc bộ tài liệu thương mại đa ngành từ 14 ngày xuống 2 ngày.",
+        "fear": "Trễ tiến độ ra mắt tại sự kiện quốc tế và thiếu đồng bộ thông điệp giữa các ngành.",
+        "dream_anchor": "Quy trình 1 lần khóa hồ sơ, nhân bản 5 ngành B2B (Day 1 & Day 5).",
+    },
+    {
+        "id": "STK-RD",
+        "role": "Kỹ sư R&D Robotics",
+        "priority": "Cao",
+        "veto_power": "Phủ quyết",
+        "goal": "Đảm bảo 100% ảnh/kịch bản tuân thủ thông số cơ khí và vật lý thực.",
+        "fear": "AI tự vẽ sai số khớp tay, sai chip Snapdragon hoặc phóng đại tải trọng quá 15 kg.",
+        "dream_anchor": "Cổng tiền kiểm 0 credit trước khi render (Day 2 H02/H06 & Day 3 Tầng 0).",
+    },
+    {
+        "id": "STK-LEGAL",
+        "role": "Pháp chế & Sở hữu trí tuệ",
+        "priority": "Cao",
+        "veto_power": "Phủ quyết",
+        "goal": "Mọi cảnh minh họa ý tưởng AI phải gắn nhãn rõ ràng, không lẫn tài sản VSF khác.",
+        "fear": "Nhầm thông điệp giữa thương hiệu Vingroup hoặc thiếu minh bạch AI khi trình diễn.",
+        "dream_anchor": "Cô lập ngữ cảnh refs H07 + kiểm toán guidelines H09 (Day 2 & Day 6).",
+    },
+    {
+        "id": "STK-B2B",
+        "role": "Đối tác triển lãm & bán hàng B2B",
+        "priority": "Trung bình",
+        "veto_power": "Trung bình",
+        "goal": "Có bản pitch 1 trang, storyboard ngắn và bản song ngữ nhanh cho từng ngành.",
+        "fear": "Khách hàng yêu cầu sửa nhỏ nhưng phải chờ dựng lại toàn bộ bộ tài liệu.",
+        "dream_anchor": "Duyệt chéo HITL + chạy lại cục bộ 1 bước tiết kiệm 95,82% (Day 4).",
+    },
+    {
+        "id": "STK-EXEC",
+        "role": "Lãnh đạo thương mại",
+        "priority": "Cao",
+        "veto_power": "Phủ quyết",
+        "goal": "Minh bạch chi phí credit trên từng bộ tài liệu và lộ trình mở rộng 12 tháng.",
+        "fear": "Đốt credit không kiểm soát vào các bản render sai vật lý phải hủy bỏ.",
+        "dream_anchor": "Mô hình ví số nguyên H03 + tỷ lệ LTV/CAC 57,46x (Day 2, Day 5 & Day 6).",
+    },
+]
+
+BOTTLENECKS: list[dict[str, Any]] = [
+    {
+        "id": "BN-01",
+        "title": "Sai lệch thông số vật lý khi sinh ảnh tự do",
+        "severity": "Nghiêm trọng",
+        "current_cost": "30% bản nháp bị R&D trả lại",
+        "evidence_link": "Day 1: lỗi vòi pump và ΔE00 11,621 khi thiếu ảnh neo cứng.",
+    },
+    {
+        "id": "BN-02",
+        "title": "Thời gian chuẩn bị bộ pitch đa ngành kéo dài",
+        "severity": "Cao",
+        "current_cost": "14 đến 21 ngày mỗi ngành",
+        "evidence_link": "Day 5: rút ngắn 73,3% SLA khi chuẩn hóa template 1 lần dùng lại.",
+    },
+    {
+        "id": "BN-03",
+        "title": "Rò nháp suy nghĩ và thẻ chỉ dẫn vào giọng đọc",
+        "severity": "Cao",
+        "current_cost": "Tốn 11 đến 88 cr đọc lại",
+        "evidence_link": "Day 2 Probe 3: lượt 3 rò chuỗi tiếng Anh vào kết quả JSON.",
+    },
+    {
+        "id": "BN-04",
+        "title": "Lẫn bản sắc giữa các công ty con trong workspace",
+        "severity": "Cao",
+        "current_cost": "Rủi ro phát hành sai thương hiệu",
+        "evidence_link": "Day 2 Probe 4: Agent tự phát hiện lệch Vinsmart Future so với chiến dịch.",
+    },
+    {
+        "id": "BN-05",
+        "title": "Thiếu kiểm định định lượng trước khi đưa lãnh đạo duyệt",
+        "severity": "Trung bình",
+        "current_cost": "Họp chỉnh sửa 3 đến 4 vòng",
+        "evidence_link": "Day 3: Judge V2 đạt Kappa 1,000 (p = 0,001), giảm 77,46% chi phí.",
+    },
+    {
+        "id": "BN-06",
+        "title": "Chi phí dựng lại toàn bộ khi chỉ lỗi 1 câu chữ",
+        "severity": "Trung bình",
+        "current_cost": "Đội phí gấp 20 lần",
+        "evidence_link": "Day 4: chạy lại cục bộ 1 bước + sổ cái SQLite tiết kiệm 95,82% credit.",
+    },
+]
+
+OPPORTUNITY_MATRIX: list[dict[str, Any]] = [
+    {
+        "id": "OPP-01",
+        "title": "Bộ chào hàng 5 ngành B2B có cổng tiền kiểm vật lý 0 credit",
+        "tier": "Mũi nhọn 1",
+        "impact": 96,
+        "feasibility": 92,
+        "urgency": 95,
+        "weighted_score": 94.6,
+        "monthly_credits": 24000,
+        "description": "Khóa thông số Motion 2 và MiniMotion trước khi sinh ảnh, phục vụ 5 ngành sản xuất, khách sạn, giáo dục, logistics và bán lẻ.",
+    },
+    {
+        "id": "OPP-02",
+        "title": "Bộ tài sản triển lãm quốc tế và giọng đọc đa ngôn ngữ sạch",
+        "tier": "Mũi nhọn 2",
+        "impact": 92,
+        "feasibility": 88,
+        "urgency": 98,
+        "weighted_score": 92.2,
+        "monthly_credits": 38000,
+        "description": "Chuẩn hóa màn LED 16:9, poster dọc 9:16 và lọc thẻ [...] trước khi gửi Eleven v4 cho sự kiện quốc tế.",
+    },
+    {
+        "id": "OPP-03",
+        "title": "Phòng duyệt chéo R&D, Pháp chế và Product Marketing trên Dream",
+        "tier": "Mũi nhọn 3",
+        "impact": 89,
+        "feasibility": 90,
+        "urgency": 86,
+        "weighted_score": 88.6,
+        "monthly_credits": 50000,
+        "description": "Tận dụng cơ chế HITL mặc định H04 và cô lập ngữ cảnh H07 để kéo kỹ sư R&D vào duyệt sống, giảm vòng sửa.",
+    },
+    {
+        "id": "OPP-04",
+        "title": "Kho mẫu hướng dẫn an toàn vận hành nội bộ",
+        "tier": "Giai đoạn 2",
+        "impact": 78,
+        "feasibility": 84,
+        "urgency": 68,
+        "weighted_score": 77.4,
+        "monthly_credits": 18000,
+        "description": "Chuyển hóa tài liệu kỹ thuật thành thẻ hướng dẫn trực quan cho đội bảo trì và đối tác tích hợp.",
+    },
+    {
+        "id": "OPP-05",
+        "title": "Bản tin cập nhật nghiên cứu học thuật hàng quý",
+        "tier": "Giai đoạn 2",
+        "impact": 72,
+        "feasibility": 80,
+        "urgency": 62,
+        "weighted_score": 72.0,
+        "monthly_credits": 12000,
+        "description": "Tóm tắt bài báo kỹ thuật robotics thành ấn phẩm truyền thông dễ hiểu cho đối tác đại học.",
+    },
+    {
+        "id": "OPP-06",
+        "title": "Thư viện biến thể quảng cáo tuyển dụng kỹ sư",
+        "tier": "Giai đoạn 3",
+        "impact": 65,
+        "feasibility": 86,
+        "urgency": 55,
+        "weighted_score": 69.2,
+        "monthly_credits": 9000,
+        "description": "Nhân bản thông điệp tuyển dụng kỹ sư cơ điện tử và AI từ bộ tài sản chuẩn.",
+    },
+]
+
+DISCOVERY_QUESTIONS: list[dict[str, Any]] = [
+    {"id": "Q01", "role": "Product Marketing", "question": "Trong 30 ngày tới, 2 ngành B2B nào có cơ hội ký thử nghiệm cao nhất cần bộ pitch trước?"},
+    {"id": "Q02", "role": "Product Marketing", "question": "Quy trình hiện tại mất bao nhiêu ngày từ bản brief kỹ thuật đến khi có đủ ảnh và kịch bản chốt?"},
+    {"id": "Q03", "role": "R&D Robotics", "question": "Những lỗi thị giác nào trên ảnh AI khiến đội kỹ sư lập tức bác bỏ (số khớp, tải trọng, pin, logo)?"},
+    {"id": "Q04", "role": "R&D Robotics", "question": "Các thông số nào của Motion 2 và MiniMotion đã khóa công bố công khai, thông số nào còn bảo mật?"},
+    {"id": "Q05", "role": "Pháp chế & SHTT", "question": "Mẫu nhãn 'AI Concept Visualization' cần đặt ở vị trí và cỡ chữ nào để không đụng vùng an toàn 9:16?"},
+    {"id": "Q06", "role": "Pháp chế & SHTT", "question": "Đội có yêu cầu tách workspace riêng cho VinMotion để tránh lẫn bộ nhận diện với các công ty Vingroup khác không?"},
+    {"id": "Q07", "role": "Đối tác & B2B", "question": "Khách hàng doanh nghiệp thường hỏi thêm bản tiếng Anh hay song ngữ ngay trong buổi họp đầu tiên?"},
+    {"id": "Q08", "role": "Đối tác & B2B", "question": "Tài sản nào chốt được cuộc họp nhanh nhất: ảnh mô phỏng bối cảnh thật, video 16 giây hay bản tóm tắt 1 trang?"},
+    {"id": "Q09", "role": "Lãnh đạo thương mại", "question": "Tiêu chí định lượng nào sau Pilot 30 ngày đủ thuyết phục để chuyển sang gói mở rộng 12 tháng?"},
+    {"id": "Q10", "role": "Lãnh đạo thương mại", "question": "Ngân sách credit tối đa mỗi tháng được phân bổ ra sao giữa sinh nháp sáng tạo và cổng kiểm định chất lượng?"},
+]
+
+DISCOVERY_RISKS: list[dict[str, Any]] = [
+    {"id": "R01", "title": "Sinh ảnh không có ảnh chụp thật làm neo", "level": "Cao", "mitigation": "Bắt buộc nạp ảnh neo chính hãng trước khi mở khóa nhánh render thương mại (bài học Day 1)."},
+    {"id": "R02", "title": "Trình diễn số liệu cơ khí sai sự thật", "level": "Cao", "mitigation": "Khóa 8 cổng tiền kiểm vật lý tất định 0 credit trước khi gọi Node Viết hoặc sinh media."},
+    {"id": "R03", "title": "Chi phí Agent tăng vọt khi lạm dụng", "level": "Trung bình", "mitigation": "Giữ luồng chính bằng Node Viết (30 cr), chỉ gọi Agent (88 cr) khi rơi vùng xám hoặc kiểm toán sâu."},
+    {"id": "R04", "title": "Rò tài liệu mật R&D vào mẫu dùng chung", "level": "Cao", "mitigation": "Áp dụng bộ lọc tẩy dữ liệu nhạy cảm và kiểm toán guidelines H09 từ Day 6."},
+    {"id": "R05", "title": "Kéo dài vòng duyệt giữa 3 phòng ban", "level": "Trung bình", "mitigation": "Chuẩn hóa cổng HITL mặc định kèm biểu mẫu nghiệm thu 4 cổng định lượng từ Day 5."},
+]

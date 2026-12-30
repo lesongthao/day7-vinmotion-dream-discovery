@@ -1,0 +1,239 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-30T10:00:00.000Z",
+  "workflow": {
+    "name": "Day 7 - VinMotion Khám Phá Giá Trị và Cổng Thông Số (9 bước)",
+    "description": "Đồ thị khám phá khách hàng D1 VinMotion gồm cổng tiền kiểm thông số Motion 2 và MiniMotion ở mức 0 credit trước khi chấm điểm cơ hội B2B và kiểm toán lệch thương hiệu workspace.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "ask-vm-brief",
+          "type": "ask",
+          "label": "1. Nhập brief khám phá VinMotion",
+          "config": {
+            "fields": [
+              {
+                "key": "target_vertical",
+                "question": "Ngành B2B mục tiêu và bối cảnh sử dụng Motion 2 hoặc MiniMotion",
+                "required": true
+              },
+              {
+                "key": "claim_draft",
+                "question": "Bản nháp thông số kỹ thuật và thông điệp dự kiến trình diễn",
+                "required": true
+              }
+            ]
+          },
+          "position": {
+            "x": 40,
+            "y": 230
+          }
+        },
+        {
+          "id": "text-vm-truth-gate",
+          "type": "text",
+          "label": "2. Tiền kiểm thông số Motion 2 và MiniMotion",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-vm-brief",
+                "role": "Reference",
+                "caption": "Brief khám phá VinMotion"
+              }
+            ],
+            "prompt": "Kiểm tra @[1. Nhập brief khám phá VinMotion](step:ask-vm-brief) theo bảng thông số khóa cứng: Motion 2 có 29 DoF, 63 kg, tải định mức 5 kg, tải đỉnh 15 kg, mô-men gối 330 Nm, thay pin nóng dưới 60 giây, chip Qualcomm Dragonwing IQ9 hoặc IQ10; MiniMotion cao 130 cm. Không dùng Snapdragon, không có thẻ chỉ dẫn trong ngoặc vuông. Nếu đạt toàn bộ, trả về DUY NHẤT 4 ký tự PASS; nếu sai trả về FAIL kèm lỗi cụ thể."
+          },
+          "position": {
+            "x": 360,
+            "y": 230
+          }
+        },
+        {
+          "id": "if-vm-truth-ok",
+          "type": "if",
+          "label": "3. Đạt cổng thông số 0 credit",
+          "config": {
+            "op": "equals",
+            "ref": "@step:text-vm-truth-gate",
+            "value": "PASS"
+          },
+          "position": {
+            "x": 680,
+            "y": 230
+          }
+        },
+        {
+          "id": "text-vm-block-report",
+          "type": "text",
+          "label": "4B. Báo cáo lỗi thông số cho R&D",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-vm-brief",
+                "role": "Reference",
+                "caption": "Brief gốc"
+              },
+              {
+                "ref": "step:text-vm-truth-gate",
+                "role": "Reference",
+                "caption": "Kết luận cổng thông số"
+              }
+            ],
+            "prompt": "Từ @[1. Nhập brief khám phá VinMotion](step:ask-vm-brief) và @[2. Tiền kiểm thông số Motion 2 và MiniMotion](step:text-vm-truth-gate), lập danh sách ngắn các thông số lệch chuẩn và câu thay thế chính xác. Dừng luồng sinh tài sản."
+          },
+          "position": {
+            "x": 680,
+            "y": 460
+          }
+        },
+        {
+          "id": "text-vm-opp-score",
+          "type": "text",
+          "label": "4A. Chấm điểm ma trận cơ hội B2B",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-vm-brief",
+                "role": "Reference",
+                "caption": "Brief đã đạt cổng thông số"
+              }
+            ],
+            "prompt": "Dựa trên @[1. Nhập brief khám phá VinMotion](step:ask-vm-brief), đề xuất 3 góc trình diễn ứng dụng thương mại kèm điểm Tác động, Khả thi và Khẩn cấp (thang 100)."
+          },
+          "position": {
+            "x": 1000,
+            "y": 140
+          }
+        },
+        {
+          "id": "agent-vm-brand-audit",
+          "type": "agent",
+          "label": "5. Kiểm toán lệch thương hiệu workspace",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:text-vm-opp-score",
+                "role": "Reference",
+                "caption": "Ma trận cơ hội đề xuất"
+              }
+            ],
+            "prompt": "Đọc /resources/brand/guidelines.md và kiểm tra @[4A. Chấm điểm ma trận cơ hội B2B](step:text-vm-opp-score). Ghi rõ cảnh báo nếu workspace hiện tại không phải VinMotion để tránh lẫn bản sắc công ty con. Trả về SAFE hoặc HOLD kèm lý do."
+          },
+          "position": {
+            "x": 1320,
+            "y": 140
+          }
+        },
+        {
+          "id": "if-vm-brand-safe",
+          "type": "if",
+          "label": "6. An toàn bản sắc thương hiệu",
+          "config": {
+            "op": "equals",
+            "ref": "@step:agent-vm-brand-audit",
+            "value": "SAFE"
+          },
+          "position": {
+            "x": 1640,
+            "y": 140
+          }
+        },
+        {
+          "id": "text-vm-handoff-day8",
+          "type": "text",
+          "label": "7A. Xuất hợp đồng bàn giao sang Day 8",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:text-vm-opp-score",
+                "role": "Reference",
+                "caption": "Ma trận cơ hội"
+              },
+              {
+                "ref": "step:agent-vm-brand-audit",
+                "role": "Reference",
+                "caption": "Kết quả kiểm toán bản sắc"
+              }
+            ],
+            "prompt": "Tổng hợp @[4A. Chấm điểm ma trận cơ hội B2B](step:text-vm-opp-score) và @[5. Kiểm toán lệch thương hiệu workspace](step:agent-vm-brand-audit) thành tóm tắt 1 trang chuyển sang kịch bản GTM Day 8."
+          },
+          "position": {
+            "x": 1960,
+            "y": 50
+          }
+        },
+        {
+          "id": "text-vm-hitl-hold",
+          "type": "text",
+          "label": "7B. Chờ duyệt tay trước khi phát hành",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:text-vm-opp-score",
+                "role": "Reference",
+                "caption": "Ma trận cơ hội"
+              },
+              {
+                "ref": "step:agent-vm-brand-audit",
+                "role": "Reference",
+                "caption": "Cảnh báo bản sắc workspace"
+              }
+            ],
+            "prompt": "Lập phiếu chờ duyệt tay (HITL) từ @[4A. Chấm điểm ma trận cơ hội B2B](step:text-vm-opp-score) và @[5. Kiểm toán lệch thương hiệu workspace](step:agent-vm-brand-audit), nêu rõ hành động cần chủ workspace VinMotion xác nhận."
+          },
+          "position": {
+            "x": 1960,
+            "y": 300
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "d7e-01",
+          "source": "ask-vm-brief",
+          "target": "text-vm-truth-gate"
+        },
+        {
+          "id": "d7e-02",
+          "source": "text-vm-truth-gate",
+          "target": "if-vm-truth-ok"
+        },
+        {
+          "id": "d7e-03",
+          "source": "if-vm-truth-ok",
+          "target": "text-vm-opp-score",
+          "port": "then"
+        },
+        {
+          "id": "d7e-04",
+          "source": "if-vm-truth-ok",
+          "target": "text-vm-block-report",
+          "port": "else"
+        },
+        {
+          "id": "d7e-05",
+          "source": "text-vm-opp-score",
+          "target": "agent-vm-brand-audit"
+        },
+        {
+          "id": "d7e-06",
+          "source": "agent-vm-brand-audit",
+          "target": "if-vm-brand-safe"
+        },
+        {
+          "id": "d7e-07",
+          "source": "if-vm-brand-safe",
+          "target": "text-vm-handoff-day8",
+          "port": "then"
+        },
+        {
+          "id": "d7e-08",
+          "source": "if-vm-brand-safe",
+          "target": "text-vm-hitl-hold",
+          "port": "else"
+        }
+      ]
+    }
+  }
+}

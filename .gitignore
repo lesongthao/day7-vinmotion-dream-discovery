@@ -1,8 +1,11 @@
-node_modules/
-web/node_modules/
-web/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
 .env
 .env.*
-*.log
 .DS_Store
 Thumbs.db
+web/node_modules/
+web/dist/
+web/public/data/day7/
+web/public/assets/day7/
