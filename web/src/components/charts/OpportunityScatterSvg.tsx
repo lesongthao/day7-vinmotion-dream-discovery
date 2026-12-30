@@ -30,7 +30,7 @@ export function OpportunityScatterSvg({
   const minX = 70;
   const maxX = 100;
   const minY = 65;
-  const maxY = 100;
+  const maxY = 106;
 
   const mapX = (val: number) => padL + ((val - minX) / (maxX - minX)) * plotW;
   const mapY = (val: number) => padT + plotH - ((val - minY) / (maxY - minY)) * plotH;
@@ -175,6 +175,17 @@ export function OpportunityScatterSvg({
                   }
                 }}
               >
+                {active ? (
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={radius + 5}
+                    fill="none"
+                    stroke="#000000"
+                    strokeWidth="2"
+                    strokeDasharray="4 3"
+                  />
+                ) : null}
                 <circle cx={cx + 3} cy={cy + 3} r={radius} fill="#000000" />
                 <circle
                   cx={cx}
@@ -182,7 +193,7 @@ export function OpportunityScatterSvg({
                   r={radius}
                   fill={getWaveColor(item.wave)}
                   stroke="#000000"
-                  strokeWidth={active ? 3.5 : 2}
+                  strokeWidth={active ? 3 : 2}
                 />
                 <text
                   x={cx}
@@ -207,6 +218,7 @@ export function OpportunityScatterSvg({
             <button
               key={item.id}
               type="button"
+              aria-pressed={active}
               onClick={() => onSelect(item.id)}
               className={`neo-btn justify-start px-2.5 py-2 text-left text-xs ${
                 active ? "bg-black text-white" : "bg-white text-black"

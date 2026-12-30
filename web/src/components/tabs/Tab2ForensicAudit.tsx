@@ -84,18 +84,25 @@ export function Tab2ForensicAudit({
           badgeTone="main"
           rightSlot={
             <div className="flex flex-wrap gap-2">
-              {filterOptions.map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => setFilter(opt)}
-                  className={`neo-btn px-3 py-1.5 text-xs ${
-                    filter === opt ? "bg-black text-white" : "bg-white text-black"
-                  }`}
-                >
-                  {opt}
-                </button>
-              ))}
+              {filterOptions.map((opt) => {
+                const count =
+                  opt === "Tất cả"
+                    ? VINMOTION_AUDIT_SHOTS.length
+                    : VINMOTION_AUDIT_SHOTS.filter((item) => item.severity === opt).length;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    aria-pressed={filter === opt}
+                    onClick={() => setFilter(opt)}
+                    className={`neo-btn px-3 py-1.5 text-xs ${
+                      filter === opt ? "bg-black text-white" : "bg-white text-black"
+                    }`}
+                  >
+                    {opt} ({count})
+                  </button>
+                );
+              })}
             </div>
           }
         />

@@ -47,6 +47,12 @@
       "battery_spec": "48V Li-ion 9.6 Ah x 2 (2.7 ± 0.2 kg each)",
       "ai_tops_basic_advanced": "100-300 TOPs",
       "ai_tops_ultra": ">500 TOPs + 5G + Hand/Tactile API",
+      "sdk_tiers": {
+        "M2Basic": "Limited (basic locomotion & predefined actions)",
+        "M2Advanced": "Full ROS2 / Python / C++ & open motor control",
+        "M2Ultra": "Full ROS2 / Python / C++ & open motor control + Hand/Tactile API"
+      },
+      "warranty_months": 12,
       "silicon": "Qualcomm Dragonwing IQ9/IQ10"
     },
     "minimotion": {

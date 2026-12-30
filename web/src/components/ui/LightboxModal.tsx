@@ -22,10 +22,16 @@ export function LightboxModal({
   onClose,
   onChangeIndex,
 }: LightboxModalProps) {
+  const canNavigate = items.length > 1;
+
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (activeIndex === null || items.length === 0) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (!canNavigate) return;
       if (event.key === "ArrowLeft") {
         onChangeIndex((activeIndex - 1 + items.length) % items.length);
       }
@@ -34,8 +40,11 @@ export function LightboxModal({
       }
     };
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [activeIndex, items.length, onClose, onChangeIndex]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [activeIndex, canNavigate, items.length, onClose, onChangeIndex]);
 
   if (activeIndex === null || !items[activeIndex]) return null;
   const current = items[activeIndex];
@@ -45,9 +54,13 @@ export function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
+      onClick={onClose}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6"
     >
-      <div className="neo-box relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden bg-white">
+      <div
+        onClick={(event) => event.stopPropagation()}
+        className="neo-box relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden bg-white"
+      >
         <div className="flex items-center justify-between gap-3 border-b-2 border-black bg-[#eef4ff] px-4 py-3">
           <div className="min-w-0">
             <p className="text-xs font-bold text-slate-700">{current.meta}</p>
@@ -84,6 +97,7 @@ export function LightboxModal({
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
+              disabled={!canNavigate}
               onClick={() => onChangeIndex((activeIndex - 1 + items.length) % items.length)}
               className="neo-btn bg-white px-3 py-1.5 text-sm text-black"
             >
@@ -92,6 +106,7 @@ export function LightboxModal({
             </button>
             <button
               type="button"
+              disabled={!canNavigate}
               onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
               className="neo-btn bg-[#5294ff] px-3 py-1.5 text-sm text-black"
             >

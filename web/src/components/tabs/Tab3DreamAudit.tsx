@@ -7,6 +7,7 @@ import {
   MEASURED_UNIT_COSTS,
   REAL_PRODUCT_GAPS,
   type DreamCapabilityFit,
+  type DreamShotGroup,
 } from "../../data/dreamAudit";
 import type { LightboxImageItem } from "../ui/LightboxModal";
 import { SectionHeader } from "../ui/SectionHeader";
@@ -16,6 +17,15 @@ interface Tab3DreamAuditProps {
   onOpenLightbox: (items: LightboxImageItem[], startIndex: number) => void;
 }
 
+type GroupFilter = "Tất cả" | DreamShotGroup;
+
+const GROUP_FILTERS: GroupFilter[] = [
+  "Tất cả",
+  "Kiến trúc và Sandbox",
+  "Thực nghiệm P1 đến P5",
+  "An toàn và Phê duyệt",
+];
+
 function getFitTone(fit: DreamCapabilityFit["vinmotionFit"]): string {
   if (fit === "Khớp cao") return "bg-[#05e17a] text-black";
   if (fit === "Khớp có điều kiện") return "bg-[#facc00] text-black";
@@ -23,17 +33,12 @@ function getFitTone(fit: DreamCapabilityFit["vinmotionFit"]): string {
 }
 
 export function Tab3DreamAudit({ baseUrl, onOpenLightbox }: Tab3DreamAuditProps) {
-  const [selectedTag, setSelectedTag] = useState<string>("Tất cả");
-
-  const tags = useMemo(() => {
-    const uniq = Array.from(new Set(DREAM_EVIDENCE_SHOTS.map((item) => item.tag)));
-    return ["Tất cả", ...uniq];
-  }, []);
+  const [selectedGroup, setSelectedGroup] = useState<GroupFilter>("Tất cả");
 
   const visibleShots = useMemo(() => {
-    if (selectedTag === "Tất cả") return DREAM_EVIDENCE_SHOTS;
-    return DREAM_EVIDENCE_SHOTS.filter((item) => item.tag === selectedTag);
-  }, [selectedTag]);
+    if (selectedGroup === "Tất cả") return DREAM_EVIDENCE_SHOTS;
+    return DREAM_EVIDENCE_SHOTS.filter((item) => item.group === selectedGroup);
+  }, [selectedGroup]);
 
   const lightboxItems: LightboxImageItem[] = useMemo(
     () =>
@@ -56,22 +61,30 @@ export function Tab3DreamAudit({ baseUrl, onOpenLightbox }: Tab3DreamAuditProps)
           subtitle="Mọi kết luận về năng lực, phụ phí ẩn và giới hạn hệ thống đều xuất phát từ thực nghiệm có đối soát credit trên dream.vita.day."
           badgeText="10 bằng chứng xác thực"
           badgeTone="main"
+          rightSlot={
+            <div className="flex flex-wrap gap-2">
+              {GROUP_FILTERS.map((group) => {
+                const count =
+                  group === "Tất cả"
+                    ? DREAM_EVIDENCE_SHOTS.length
+                    : DREAM_EVIDENCE_SHOTS.filter((item) => item.group === group).length;
+                return (
+                  <button
+                    key={group}
+                    type="button"
+                    aria-pressed={selectedGroup === group}
+                    onClick={() => setSelectedGroup(group)}
+                    className={`neo-btn px-3 py-1.5 text-xs ${
+                      selectedGroup === group ? "bg-black text-white" : "bg-white text-black"
+                    }`}
+                  >
+                    {group} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          }
         />
-
-        <div className="mb-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => setSelectedTag(tag)}
-              className={`neo-btn px-3 py-1.5 text-xs ${
-                selectedTag === tag ? "bg-black text-white" : "bg-white text-black"
-              }`}
-            >
-              {tag}
-            </button>
-          ))}
-        </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {visibleShots.map((shot, idx) => (

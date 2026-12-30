@@ -96,6 +96,7 @@ export function Tab1Anatomy() {
                   <button
                     key={product.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setSelectedModel(product.id)}
                     className={`neo-btn px-3.5 py-2 text-sm ${
                       active ? "bg-black text-white" : "bg-white text-black"

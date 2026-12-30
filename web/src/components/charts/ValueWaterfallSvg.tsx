@@ -111,6 +111,19 @@ export function ValueWaterfallSvg({
                   }
                 }}
               >
+                {isSelected ? (
+                  <rect
+                    x={x - 5}
+                    y={rectY - 5}
+                    width={barW + 10}
+                    height={rawHeight + 10}
+                    rx="5"
+                    fill="none"
+                    stroke="#000000"
+                    strokeWidth="2"
+                    strokeDasharray="4 3"
+                  />
+                ) : null}
                 <rect
                   x={x + 4}
                   y={rectY + 4}
@@ -174,6 +187,7 @@ export function ValueWaterfallSvg({
             <button
               key={stage.id}
               type="button"
+              aria-pressed={active}
               onClick={() => onSelect(stage.id)}
               className={`neo-btn px-3 py-1.5 text-xs ${
                 active ? "bg-black text-white" : "bg-white text-black"

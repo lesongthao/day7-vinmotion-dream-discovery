@@ -129,8 +129,12 @@ export default function App() {
         aria-label="Điều hướng 5 phần hồ sơ Day 7"
         className="sticky top-0 z-30 border-b-2 border-black bg-[#eef4ff]/95 backdrop-blur-xs"
       >
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 lg:px-8 lg:py-3">
+          <div
+            role="tablist"
+            aria-label="Danh sách 5 phần hồ sơ khám phá Day 7"
+            className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0"
+          >
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.key;
@@ -141,7 +145,7 @@ export default function App() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`neo-btn flex-col items-start justify-start px-3 py-2 text-left ${
+                  className={`neo-btn shrink-0 flex-col items-start justify-start px-3 py-2 text-left ${
                     active ? "bg-black text-white" : "bg-white text-black"
                   }`}
                 >
@@ -152,7 +156,7 @@ export default function App() {
                     </span>
                   </div>
                   <span
-                    className={`mt-0.5 text-xs font-medium ${
+                    className={`mt-0.5 hidden text-xs font-medium lg:block ${
                       active ? "text-slate-200" : "text-slate-700"
                     }`}
                   >

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   CheckSquare,
@@ -22,9 +22,35 @@ interface Tab5PlaybookHandoffProps {
 
 type TrackFilter = "Tất cả" | DiscoveryQuestion["track"];
 
+const CHECKLIST_STORAGE_KEY = "day7_vinmotion_discovery_checked_v1";
+const DEFAULT_CHECKED_IDS = ["Q01", "Q05", "Q09"];
+const VALID_QUESTION_IDS = new Set(DISCOVERY_QUESTIONS.map((q) => q.id));
+
+function loadSavedCheckedIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(CHECKLIST_STORAGE_KEY);
+    if (!raw) return DEFAULT_CHECKED_IDS;
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return DEFAULT_CHECKED_IDS;
+    return parsed.filter(
+      (id): id is string => typeof id === "string" && VALID_QUESTION_IDS.has(id)
+    );
+  } catch {
+    return DEFAULT_CHECKED_IDS;
+  }
+}
+
 export function Tab5PlaybookHandoff({ baseUrl }: Tab5PlaybookHandoffProps) {
   const [trackFilter, setTrackFilter] = useState<TrackFilter>("Tất cả");
-  const [checkedIds, setCheckedIds] = useState<string[]>(["Q01", "Q05", "Q09"]);
+  const [checkedIds, setCheckedIds] = useState<string[]>(loadSavedCheckedIds);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checkedIds));
+    } catch {
+      // Bỏ qua lỗi bộ nhớ cục bộ trong chế độ ẩn danh bị khóa ghi.
+    }
+  }, [checkedIds]);
 
   const visibleQuestions = useMemo(() => {
     if (trackFilter === "Tất cả") return DISCOVERY_QUESTIONS;
@@ -73,6 +99,7 @@ export function Tab5PlaybookHandoff({ baseUrl }: Tab5PlaybookHandoffProps) {
                 <button
                   key={opt}
                   type="button"
+                  aria-pressed={trackFilter === opt}
                   onClick={() => setTrackFilter(opt)}
                   className={`neo-btn px-3 py-1.5 text-xs ${
                     trackFilter === opt ? "bg-black text-white" : "bg-white text-black"
@@ -89,7 +116,7 @@ export function Tab5PlaybookHandoff({ baseUrl }: Tab5PlaybookHandoffProps) {
 
           <div className="mt-3 h-3 w-full overflow-hidden border-2 border-black bg-[#eef4ff]">
             <div
-              className="h-full bg-[#05e17a] transition-transform duration-200"
+              className="h-full bg-[#05e17a] transition-[width] duration-200"
               style={{ width: `${progressPct}%` }}
             />
           </div>

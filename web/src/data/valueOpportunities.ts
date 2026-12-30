@@ -161,7 +161,7 @@ export const OPPORTUNITIES_8: OpportunityItem[] = [
     impact: 85,
     feasibility: 84,
     monthlyCredits: 7000,
-    tier0Cost: "0 cr (Cố định 100-300 TOPs so với >500 TOPs + 5G + Hand/Tactile API)",
+    tier0Cost: "0 cr (Cố định 100 đến 300 TOPs so với >500 TOPs + 5G + Hand/Tactile API)",
     tier1Budget: "7.000 cr/tháng (10 bộ slide/infographic ~4.200 cr + 2 clip so sánh ~2.420 cr + dự phòng 380 cr)",
     jobToBeDone:
       "Hỗ trợ trực tiếp đội ngũ Director of Robotics Solution thuyết minh mô hình thuê RaaP/RaaS thay cho bảng 25 dòng kỹ thuật khô cứng.",

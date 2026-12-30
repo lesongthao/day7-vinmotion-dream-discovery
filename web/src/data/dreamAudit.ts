@@ -1,6 +1,12 @@
+export type DreamShotGroup =
+  | "Kiến trúc và Sandbox"
+  | "Thực nghiệm P1 đến P5"
+  | "An toàn và Phê duyệt";
+
 export interface DreamEvidenceShot {
   id: string;
   file: string;
+  group: DreamShotGroup;
   tag: string;
   title: string;
   measuredCost: string;
@@ -58,6 +64,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-01",
     file: "workflow-node-menu.png",
+    group: "Kiến trúc và Sandbox",
     tag: "Kiến trúc DAG",
     title: "Trình dựng Workflow pam.workflow v1 với đúng 11 loại node",
     measuredCost: "0 cr",
@@ -69,6 +76,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-02",
     file: "sandbox-bash-trace.png",
+    group: "Kiến trúc và Sandbox",
     tag: "Môi trường Sandbox",
     title: "Sandbox /workspace cài sẵn OpenCV, Pillow, FFmpeg và Remotion TSX",
     measuredCost: "Tính trong phiên",
@@ -80,6 +88,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-03",
     file: "memory-injection-session.png",
+    group: "Kiến trúc và Sandbox",
     tag: "Bộ nhớ cá nhân",
     title: "Xác minh Ghi nhớ cá nhân (3/30) tiêm ngầm trực tiếp vào prompt",
     measuredCost: "Tự động",
@@ -91,6 +100,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-04",
     file: "safety-flagged-artifact.png",
+    group: "An toàn và Phê duyệt",
     tag: "An toàn nội dung",
     title: "Thẻ cảnh báo nội dung mềm bị đứt gãy truy vết ngược về phiên gốc",
     measuredCost: "0 cr",
@@ -102,6 +112,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-05",
     file: "p1-imported-workflow.png",
+    group: "Thực nghiệm P1 đến P5",
     tag: "Thực nghiệm P1",
     title: "Nhập JSON pam.workflow v1 thành công trong 1,80 giây ở mức 0 credit",
     measuredCost: "0 cr",
@@ -113,6 +124,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-06",
     file: "p2-tts-trace.png",
+    group: "Thực nghiệm P1 đến P5",
     tag: "Thực nghiệm P2",
     title: "Lỗi rò chỉ dẫn [...] vào TTS gây tự lặp 4 vòng, đội phí 35,8 lần",
     measuredCost: "204,0 cr",
@@ -124,6 +136,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-07",
     file: "p3-guardrail-trace.png",
+    group: "Thực nghiệm P1 đến P5",
     tag: "Thực nghiệm P3",
     title: "Guardrail văn bản chỉ nhắc nhở mềm, không chặn cứng sai phạm",
     measuredCost: "51,0 cr",
@@ -135,6 +148,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-08",
     file: "p4-conflict-bash.png",
+    group: "Thực nghiệm P1 đến P5",
     tag: "Thực nghiệm P4",
     title: "Shell chỉ đọc tra guidelines.md xác minh thứ tự Lệnh > Ghi nhớ > Guidelines",
     measuredCost: "42,0 cr",
@@ -146,6 +160,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-09",
     file: "p5-direct-image.png",
+    group: "Thực nghiệm P1 đến P5",
     tag: "Thực nghiệm P5",
     title: "Chế độ Ảnh trực tiếp Seedream 5.5 báo 300 cr nhưng thu thực 380 cr",
     measuredCost: "380,0 cr",
@@ -157,6 +172,7 @@ export const DREAM_EVIDENCE_SHOTS: DreamEvidenceShot[] = [
   {
     id: "DR-10",
     file: "p5-approval-modal.png",
+    group: "An toàn và Phê duyệt",
     tag: "Phê duyệt RBAC",
     title: "Hàng đợi /approval chặn tự duyệt, hiện toàn workspace đạt 0/29 mục",
     measuredCost: "0 cr",
